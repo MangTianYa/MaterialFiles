@@ -99,7 +99,7 @@ suspend fun downloadUpdateApk(
         if (responseCode != HttpURLConnection.HTTP_OK) {
             throw IOException("HTTP $responseCode")
         }
-        val total = connection.contentLengthLong
+        val total = connection.contentLength.toLong()
         target.parentFile?.mkdirs()
         var received = 0L
         connection.inputStream.use { input ->
