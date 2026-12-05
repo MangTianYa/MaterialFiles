@@ -90,6 +90,8 @@ class FileListAdapter(
 
     private val filePositionMap = mutableMapOf<Path, Int>()
 
+    private var slideAnchor: FileItem? = null
+
     private lateinit var _nameEllipsize: TextUtils.TruncateAt
     var nameEllipsize: TextUtils.TruncateAt
         get() = _nameEllipsize
@@ -99,6 +101,9 @@ class FileListAdapter(
         }
 
     fun replaceSelectedFiles(files: FileItemSet) {
+        if (files.isEmpty()) {
+            slideAnchor = null
+        }
         val changedFiles = fileItemSetOf()
         val iterator = selectedFiles.iterator()
         while (iterator.hasNext()) {
@@ -157,7 +162,83 @@ class FileListAdapter(
         if (selectedFiles.isEmpty()) {
             listener.onMultiSelectStarted(showActionPanel = false)
         }
-        selectFile(file)
+        val anchor = slideAnchor
+        val anchorPosition = anchor?.let { filePositionMap[it.path] }
+        if (anchor != null && anchor in selectedFiles && anchorPosition != null &&
+            anchorPosition != position
+        ) {
+            selectRangeFromSlide(anchorPosition, position)
+            slideAnchor = file
+        } else {
+            selectFile(file)
+            slideAnchor = if (file in selectedFiles) file else null
+        }
+    }
+
+    fun selectRangeFromSlide(fromPosition: Int, toPosition: Int) {
+        val start = minOf(fromPosition, toPosition).coerceAtLeast(0)
+        val end = maxOf(fromPosition, toPosition).coerceAtMost(itemCount - 1)
+        if (start > end) {
+            return
+        }
+        val files = fileItemSetOf()
+        for (index in start..end) {
+            val file = getItem(index)
+            if (isFileSelectable(file)) {
+                files.add(file)
+            }
+        }
+        if (files.isEmpty()) {
+            return
+        }
+        if (selectedFiles.isEmpty()) {
+            listener.onMultiSelectStarted(showActionPanel = false)
+        }
+        listener.selectFiles(files, true)
+    }
+
+    fun invertSelection() {
+        val files = fileItemSetOf()
+        for (index in 0..<itemCount) {
+            val file = getItem(index)
+            if (isFileSelectable(file) && file !in selectedFiles) {
+                files.add(file)
+            }
+        }
+        listener.replaceSelectedFiles(files)
+    }
+
+    fun selectSameTypeFiles() {
+        if (selectedFiles.isEmpty()) {
+            return
+        }
+        val extensions = mutableSetOf<String>()
+        var includeDirectories = false
+        for (file in selectedFiles) {
+            if (file.attributes.isDirectory) {
+                includeDirectories = true
+            } else {
+                extensions.add(file.extension.lowercase())
+            }
+        }
+        val files = fileItemSetOf()
+        for (index in 0..<itemCount) {
+            val file = getItem(index)
+            if (!isFileSelectable(file)) {
+                continue
+            }
+            val matches = if (file.attributes.isDirectory) {
+                includeDirectories
+            } else {
+                file.extension.lowercase() in extensions
+            }
+            if (matches) {
+                files.add(file)
+            }
+        }
+        if (files.isNotEmpty()) {
+            listener.selectFiles(files, true)
+        }
     }
 
     private fun isFileSelectable(file: FileItem): Boolean {
@@ -173,6 +254,7 @@ class FileListAdapter(
     override fun clear() {
         super.clear()
 
+        slideAnchor = null
         rebuildFilePositionMap()
     }
 
@@ -604,6 +686,7 @@ class FileListAdapter(
         fun showSelectionActionMenu(file: FileItem) {}
         fun selectFile(file: FileItem, selected: Boolean)
         fun selectFiles(files: FileItemSet, selected: Boolean)
+        fun replaceSelectedFiles(files: FileItemSet)
         fun openFile(file: FileItem)
         fun openFileWith(file: FileItem)
         fun cutFile(file: FileItem)

@@ -40,6 +40,8 @@
     <string name="search">Search</string>
     <string name="select">Select</string>
     <string name="select_all">Select all</string>
+    <string name="invert_selection">Invert selection</string>
+    <string name="select_same_type">Select same type</string>
     <string name="share">Share</string>
     <string name="show">Show</string>
     <string name="skip">Skip</string>

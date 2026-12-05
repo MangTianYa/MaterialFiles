@@ -40,6 +40,8 @@
     <string name="search">搜尋</string>
     <string name="select">選取</string>
     <string name="select_all">全選</string>
+    <string name="invert_selection">反選</string>
+    <string name="select_same_type">類選</string>
     <string name="share">分享</string>
     <string name="show">顯示</string>
     <string name="skip">跳過</string>

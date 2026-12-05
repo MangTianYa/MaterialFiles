@@ -226,6 +226,28 @@
                             app:tint="?colorPrimary" />
 
                         <me.zhanghai.android.foregroundcompat.ForegroundImageButton
+                            android:id="@+id/invertSelectionButton"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@null"
+                            android:contentDescription="@string/invert_selection"
+                            android:foreground="@drawable/selectable_item_background_oval"
+                            android:padding="6dp"
+                            android:src="@drawable/invert_selection_icon_control_normal_24dp"
+                            app:tint="?colorOnSurface" />
+
+                        <me.zhanghai.android.foregroundcompat.ForegroundImageButton
+                            android:id="@+id/selectSameTypeButton"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@null"
+                            android:contentDescription="@string/select_same_type"
+                            android:foreground="@drawable/selectable_item_background_oval"
+                            android:padding="6dp"
+                            android:src="@drawable/filter_icon_control_normal_24dp"
+                            app:tint="?colorOnSurface" />
+
+                        <me.zhanghai.android.foregroundcompat.ForegroundImageButton
                             android:id="@+id/selectionMoreButton"
                             android:layout_width="36dp"
                             android:layout_height="36dp"

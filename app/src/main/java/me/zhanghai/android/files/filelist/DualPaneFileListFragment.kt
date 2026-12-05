@@ -451,6 +451,8 @@ class DualPaneFileListFragment : Fragment(), FileListFragment.DualPaneHost,
 
         binding.closeSelectionButton.setOnClickListener { activeFragment.triggerClearSelection() }
         binding.selectAllButton.setOnClickListener { activeFragment.triggerSelectAll() }
+        binding.invertSelectionButton.setOnClickListener { activeFragment.triggerInvertSelection() }
+        binding.selectSameTypeButton.setOnClickListener { activeFragment.triggerSelectSameType() }
         binding.selectionMoreButton.setOnClickListener { showSelectionMorePopup(it) }
     }
 
@@ -1237,6 +1239,8 @@ class DualPaneFileListFragment : Fragment(), FileListFragment.DualPaneHost,
                 R.id.action_share -> confirmShareSelection()
                 R.id.action_properties -> active.triggerShowPropertiesSelected()
                 R.id.action_select_all -> active.triggerSelectAll()
+                R.id.action_invert_selection -> active.triggerInvertSelection()
+                R.id.action_select_same_type -> active.triggerSelectSameType()
                 else -> return@setOnMenuItemClickListener false
             }
             true

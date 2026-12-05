@@ -1147,6 +1147,14 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 selectAllFiles()
                 true
             }
+            R.id.action_invert_selection -> {
+                adapter.invertSelection()
+                true
+            }
+            R.id.action_select_same_type -> {
+                adapter.selectSameTypeFiles()
+                true
+            }
             else -> false
         }
 
@@ -1435,6 +1443,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 R.id.action_share -> triggerShareSelected()
                 R.id.action_properties -> triggerShowPropertiesSelected()
                 R.id.action_select_all -> triggerSelectAll()
+                R.id.action_invert_selection -> triggerInvertSelection()
+                R.id.action_select_same_type -> triggerSelectSameType()
                 else -> return@setOnMenuItemClickListener false
             }
             true
@@ -1454,6 +1464,13 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             dualPaneHost?.onPaneActivated(args.paneIndex)
         }
         viewModel.selectFiles(files, selected)
+    }
+
+    override fun replaceSelectedFiles(files: FileItemSet) {
+        if (args.isDualPaneChild) {
+            dualPaneHost?.onPaneActivated(args.paneIndex)
+        }
+        viewModel.replaceSelectedFiles(files)
     }
 
     override fun openFile(file: FileItem) {
@@ -2007,6 +2024,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     fun triggerNewTask() = newTask()
 
     fun triggerSelectAll() = selectAllFiles()
+
+    fun triggerInvertSelection() = adapter.invertSelection()
+
+    fun triggerSelectSameType() = adapter.selectSameTypeFiles()
 
     fun triggerSetViewType(viewType: FileViewType) {
         viewModel.viewType = viewType
