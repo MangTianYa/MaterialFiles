@@ -509,9 +509,25 @@
     <string name="about_licenses_title">許可證</string>
     <string name="about_privacy_policy_title">隱私權政策</string>
     <string name="about_author_title">作者</string>
-    <string name="about_author_name_title">張海</string>
+    <string name="about_author_name_title">MangTianYa</string>
     <string name="about_author_github_title">在 GitHub 上關注</string>
-    <string name="about_author_twitter_title">在 Twitter 上關注</string>
+    <string name="about_upstream_title">上游專案</string>
+    <string name="about_check_update_title">檢查更新</string>
+
+    <string name="update_checking">正在檢查更新…</string>
+    <string name="update_available_title_format">發現新版本 %1$s</string>
+    <string name="update_available_message_format">目前版本：%1$s\n最新版本：%2$s\n安裝檔大小：%3$s\n\n%4$s</string>
+    <string name="update_download_install">下載並安裝</string>
+    <string name="update_view_release">檢視發布頁</string>
+    <string name="update_up_to_date_format">已是最新版本（%1$s）</string>
+    <string name="update_failed_format">更新失敗：%1$s</string>
+    <string name="update_no_apk">最新發布中沒有 APK 安裝檔</string>
+    <string name="update_downloading_title">正在下載更新</string>
+    <string name="update_downloading_message_format">%1$d%%（%2$s / %3$s）</string>
+    <string name="update_downloading_unknown_size_format">已下載 %1$s</string>
+    <string name="update_install_permission_title">允許安裝應用程式</string>
+    <string name="update_install_permission_message">需要先在系統設定中允許本應用程式安裝未知來源應用程式，然後重新安裝更新。</string>
+    <string name="update_install_permission_settings">前往設定</string>
 
     <string name="dual_pane_copy_to">複製 →</string>
     <string name="dual_pane_move_to">移動 →</string>

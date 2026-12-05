@@ -88,13 +88,7 @@ jobs:
             printf 'storeFile=signing.jks\nstorePassword=materialfiles\nkeyAlias=release\nkeyPassword=materialfiles\n' > signing.properties
           fi
 
-      - name: Build Release & Debug APKs and run Lint
-        run: |
-          chmod +x ./gradlew
-          ./gradlew assembleRelease lintVitalRelease lintDebug --console=plain
-          rm -f signing.jks signing.properties
-
-      - name: Prepare Release APK artifact
+      - name: Compute release tag
         id: release_meta
         run: |
           VERSION_NAME=$(grep -E "^\s*versionName\s+" app/build.gradle | head -n1 | sed -E "s/.*['\"]([^'\"]+)['\"].*/\1/")
@@ -105,11 +99,19 @@ jobs:
           else
             TAG_NAME="v${VERSION_NAME}-ci.${{ github.run_number }}"
           fi
-          APK_NAME="MaterialFiles-${TAG_NAME}-release.apk"
-          cp app/build/outputs/apk/release/app-release.apk "${{ runner.temp }}/${APK_NAME}"
-          cp app/build/outputs/apk/release/app-release.apk "${{ runner.temp }}/app-release.apk"
           echo "tag_name=${TAG_NAME}" >> "$GITHUB_OUTPUT"
-          echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
+          echo "apk_name=MaterialFiles-${TAG_NAME}-release.apk" >> "$GITHUB_OUTPUT"
+
+      - name: Build Release & Debug APKs and run Lint
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease lintVitalRelease lintDebug --console=plain -PreleaseTag="${{ steps.release_meta.outputs.tag_name }}"
+          rm -f signing.jks signing.properties
+
+      - name: Prepare Release APK artifact
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk "${{ runner.temp }}/${{ steps.release_meta.outputs.apk_name }}"
+          cp app/build/outputs/apk/release/app-release.apk "${{ runner.temp }}/app-release.apk"
 
       - name: Upload Release APK artifact
         uses: actions/upload-artifact@v4
@@ -134,7 +136,8 @@ jobs:
             Unofficial modified fork of [zhanghai/MaterialFiles](https://github.com/zhanghai/MaterialFiles), distributed under **GNU GPL v3.0**.
 
             ### Highlights
-            - **100% Pure Offline**: Removed Firebase Analytics/Crashlytics, NAS/FTP network stacks, and internet permissions
+            - **Offline-first**: Removed Firebase Analytics/Crashlytics and NAS/FTP network stacks; network access is used only by the in-app update checker
+            - **In-app Updates**: About → Check for updates downloads the latest release APK from GitHub and installs it
             - **Dual-Pane Side-by-Side**: Adjustable split divider, directional opposite-pane Copy/Move/Link (`←` / `→`), and clipboard fallback
             - **Gesture & Batch Workflows**: Left-swipe continuous multi-select, long-press selected item menu, bottom swipe-up Recent Access sheet, Batch Rename, and Multi-Selection Properties
             - **Code Editor**: Multi-language syntax highlighting and one-click JSON/YAML formatting

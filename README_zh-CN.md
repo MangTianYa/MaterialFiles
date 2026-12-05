@@ -5,7 +5,7 @@
 [![Android CI & Release](https://github.com/MangTianYa/MaterialFiles/actions/workflows/android.yml/badge.svg)](https://github.com/MangTianYa/MaterialFiles/actions/workflows/android.yml) [![GitHub 发行版](https://img.shields.io/github/v/release/MangTianYa/MaterialFiles)](https://github.com/MangTianYa/MaterialFiles/releases) [![许可证](https://img.shields.io/github/license/MangTianYa/MaterialFiles?color=blue)](LICENSE)
 
 > **GPL-3.0 开源协议修改声明（第 5 条）**：
-> 本仓库为基于 [Hai Zhang](https://github.com/zhanghai) 原版开源项目 [Material Files](https://github.com/zhanghai/MaterialFiles) 的非官方修改分支（Fork，2026 年 11 月修订），专注于 **100% 纯本地离线双栏文件管理**、手势高效多选、批量文件工具与增强型代码文本编辑器。
+> 本仓库为基于 [Hai Zhang](https://github.com/zhanghai) 原版开源项目 [Material Files](https://github.com/zhanghai/MaterialFiles) 的非官方修改分支（Fork，2026 年 11 月修订），专注于 **离线优先的本地双栏文件管理**、手势高效多选、批量文件工具与增强型代码文本编辑器。
 > 本分支严格遵守原项目 [GNU General Public License v3.0](LICENSE) 开源协议，所有修改部分继续以 **GPL-3.0** 协议开源分发。
 
 [<img alt="从 GitHub Releases 下载" src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" width="240">](https://github.com/MangTianYa/MaterialFiles/releases)
@@ -14,9 +14,12 @@
 
 相较于原版上游仓库 [zhanghai/MaterialFiles](https://github.com/zhanghai/MaterialFiles)，本分支主要进行了以下调整与增强：
 
-- **纯离线零联网隐私强化**：
+- **离线优先隐私强化**：
   - 移除 Firebase Analytics / Crashlytics 与 Google Play 服务相关依赖。
-  - 在清单中移除 `INTERNET`、`ACCESS_NETWORK_STATE`、`ACCESS_WIFI_STATE` 权限，并精简移除 FTP 服务及 SMB / SFTP / WebDAV 网络客户端模块，仅专注本地存储、压缩包与 Root 文件管理。
+  - 在清单中移除 `ACCESS_NETWORK_STATE`、`ACCESS_WIFI_STATE` 权限，并精简移除 FTP 服务及 SMB / SFTP / WebDAV 网络客户端模块，仅专注本地存储、压缩包与 Root 文件管理；保留的 `INTERNET` 权限仅用于「关于」页手动检查更新。
+- **关于页与内置更新**：
+  - 「关于」页展示本分支作者 MangTianYa、本仓库地址与上游项目入口。
+  - 「检查更新」读取 GitHub 最新 Release，展示版本号与更新说明，一键下载 APK 并调起系统安装器完成升级。
 - **双栏并排高效文件管理**：
   - 左右双窗口同步浏览，支持拖动分隔条调整比例（双击恢复 50/50）与当前激活栏指示条。
   - 统一顶部搜索/选区胶囊栏，支持冷启动自动恢复左右栏路径及当前激活窗口状态。

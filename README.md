@@ -5,7 +5,7 @@
 [![Android CI & Release](https://github.com/MangTianYa/MaterialFiles/actions/workflows/android.yml/badge.svg)](https://github.com/MangTianYa/MaterialFiles/actions/workflows/android.yml) [![GitHub release](https://img.shields.io/github/v/release/MangTianYa/MaterialFiles)](https://github.com/MangTianYa/MaterialFiles/releases) [![License](https://img.shields.io/github/license/MangTianYa/MaterialFiles?color=blue)](LICENSE)
 
 > **GPL-3.0 Modification Notice (Section 5)**:
-> This repository is an unofficial, modified fork of [Material Files](https://github.com/zhanghai/MaterialFiles) originally created by [Hai Zhang](https://github.com/zhanghai). Modified in November 2026 to focus on **100% offline local/root file management**, side-by-side **dual-pane workflows**, gesture-first multi-selection, batch utilities, and an enhanced built-in code editor.
+> This repository is an unofficial, modified fork of [Material Files](https://github.com/zhanghai/MaterialFiles) originally created by [Hai Zhang](https://github.com/zhanghai). Modified in November 2026 to focus on **offline-first local/root file management**, side-by-side **dual-pane workflows**, gesture-first multi-selection, batch utilities, and an enhanced built-in code editor.
 > In compliance with the [GNU General Public License v3.0](LICENSE), all source code and modifications in this fork remain licensed under **GPL-3.0**.
 
 [<img alt="Get it on GitHub Releases" src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" width="240">](https://github.com/MangTianYa/MaterialFiles/releases)
@@ -14,9 +14,12 @@
 
 Compared with upstream [zhanghai/MaterialFiles](https://github.com/zhanghai/MaterialFiles), this fork introduces the following changes:
 
-- **100% Offline & Privacy-Hardened**:
+- **Offline-First & Privacy-Hardened**:
   - Removed Firebase Analytics / Crashlytics (`google-services.json`, Play Services dependencies).
-  - Removed `INTERNET`, `ACCESS_NETWORK_STATE`, and `ACCESS_WIFI_STATE` permissions (`tools:node="remove"`), as well as FTP server / SMB / SFTP / WebDAV network modules.
+  - Removed `ACCESS_NETWORK_STATE` and `ACCESS_WIFI_STATE` permissions (`tools:node="remove"`), as well as FTP server / SMB / SFTP / WebDAV network modules. The remaining `INTERNET` permission is used only by the manual update check on the About page.
+- **About Page & In-App Updates**:
+  - About page credits this fork's author (MangTianYa), this repository, and the upstream project.
+  - **Check for updates** reads the latest GitHub release, shows the version and release notes, then downloads the APK and launches the system installer to upgrade in place.
 - **Dual-Pane Side-by-Side Architecture**:
   - Resizable left/right panes with draggable divider (double-tap to reset to 50/50) and active-pane indicator.
   - Unified top search/selection header pills and persistent pane directory + active-pane restoration across cold restarts.
