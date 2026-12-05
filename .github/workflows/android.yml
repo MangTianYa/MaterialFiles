@@ -70,23 +70,14 @@ jobs:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
-          if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
-            echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > signing.jks
-            printf 'storeFile=signing.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
-              "$SIGNING_STORE_PASSWORD" "$SIGNING_KEY_ALIAS" "$SIGNING_KEY_PASSWORD" > signing.properties
-          else
-            echo "No signing secrets configured; generating temporary CI release keystore."
-            keytool -genkeypair -noprompt \
-              -keystore signing.jks \
-              -alias release \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -storepass materialfiles \
-              -keypass materialfiles \
-              -dname "CN=MaterialFiles CI Release, OU=CI, O=MangTianYa, C=CN"
-            printf 'storeFile=signing.jks\nstorePassword=materialfiles\nkeyAlias=release\nkeyPassword=materialfiles\n' > signing.properties
+          if [ -z "$SIGNING_KEYSTORE_BASE64" ] || [ -z "$SIGNING_STORE_PASSWORD" ] \
+            || [ -z "$SIGNING_KEY_ALIAS" ] || [ -z "$SIGNING_KEY_PASSWORD" ]; then
+            echo "::error::Signing secrets are missing. Releases must be signed with one permanent keystore, otherwise Android rejects every in-place update (INSTALL_FAILED_UPDATE_INCOMPATIBLE). Configure SIGNING_KEYSTORE_BASE64 / SIGNING_STORE_PASSWORD / SIGNING_KEY_ALIAS / SIGNING_KEY_PASSWORD in the repository Actions secrets."
+            exit 1
           fi
+          echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > signing.jks
+          printf 'storeFile=signing.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$SIGNING_STORE_PASSWORD" "$SIGNING_KEY_ALIAS" "$SIGNING_KEY_PASSWORD" > signing.properties
 
       - name: Compute release tag
         id: release_meta
@@ -106,7 +97,10 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew assembleRelease lintVitalRelease lintDebug --console=plain -PreleaseTag="${{ steps.release_meta.outputs.tag_name }}"
-          rm -f signing.jks signing.properties
+
+      - name: Remove signing material
+        if: always()
+        run: rm -f signing.jks signing.properties
 
       - name: Prepare Release APK artifact
         run: |
@@ -142,3 +136,6 @@ jobs:
             - **Gesture & Batch Workflows**: Left-swipe continuous multi-select, long-press selected item menu, bottom swipe-up Recent Access sheet, Batch Rename, and Multi-Selection Properties
             - **Code Editor**: Multi-language syntax highlighting and one-click JSON/YAML formatting
             - **Root & Material You**: `libsu` / KernelSU compatibility fix and dynamic Monet icons
+
+            ### Signing notice
+            From this release on, every build is signed with the same permanent key, so it updates in place over any earlier build from this notice onward. The earlier releases `v1.7.5-dualpane.1`, `v1.7.5-ci.3` and `v1.7.5-ci.7` were signed with throwaway per-run CI keys: uninstall them once before installing this or any later release.
